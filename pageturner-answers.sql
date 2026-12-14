@@ -75,3 +75,47 @@ GROUP BY status;
 
 -- TIER 3
 
+-- Q15
+SELECT b.title, CONCAT(a.first_name, ' ', a.last_name) AS author_fullName
+FROM books b
+JOIN authors a 
+ON b.author_id = a.author_id;
+
+-- Q16
+SELECT b.title, g.name
+FROM books b
+JOIN genres g 
+ON b.genre_id = g.genre_id;
+
+-- Q17
+SELECT o.order_id, o.order_date, CONCAT(c.first_name, ' ' , c.last_name) AS customer_fullName
+FROM orders o
+JOIN customers c
+ON o.customer_id = c.customer_id;
+
+-- Q18
+SELECT b.title, oi.quantity, oi.unit_price
+FROM books b
+JOIN order_items oi
+ON b.book_id = oi.book_id;
+
+-- Q19
+SELECT CONCAT(a.first_name, ' ' , a.last_name) AS author_fullName, count( b.title)
+FROM authors a 
+LEFT JOIN books b
+ON a.author_id = b.author_id
+GROUP BY author_fullName;
+
+-- Q20
+SELECT CONCAT( c.first_name, ' ' , c.last_name) AS customer_fullName, count(o.order_id) AS order_count
+FROM customers c
+LEFT JOIN orders o
+ON c.customer_id = o.customer_id
+GROUP BY customer_fullName;
+
+-- Q21
+SELECT b.title, ROUND(avg(r.rating), 1) AS avg_rating
+FROM books b 
+JOIN reviews r 
+ON b.book_id = r.book_id
+GROUP BY title;
